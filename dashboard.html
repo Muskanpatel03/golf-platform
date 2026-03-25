@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toast"></div>
+    <div class="navbar">
+      <h3 id="user"></h3>
+      <span class="nav-center">Golfers Hub</span>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container">
+      <div class="subscription-card">
+        <h2>Subscription</h2>
+        <p>Status: Active</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="card half">
+          <h2>Participation</h2>
+          <p id="participation"></p>
+        </div>
+
+        <div class="card half">
+          <h2>Winnings</h2>
+          <p>₹0 (Demo)</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Add Score</h2>
+        <input type="number" id="score" placeholder="Enter score (1-45)" />
+        <button onclick="addScore()">Add Score</button>
+      </div>
+
+      <div class="card">
+        <h2>Your Last 5 Scores (Latest First)</h2>
+        <ul id="scoreList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Select Charity</h2>
+        <label for="charity">Choose a charity:</label>
+        <select id="charity">
+          <option>Education Fund</option>
+          <option>Health Support</option>
+          <option>Food Donation</option>
+        </select>
+        <input
+          type="number"
+          id="charityPercent"
+          placeholder="Contribution % (min 10)"
+        />
+        <button onclick="saveCharity()">Save</button>
+        <p id="selectedCharity"></p>
+      </div>
+
+      <div class="card">
+        <h2>Draw System</h2>
+        <button onclick="runDraw()">Run Draw</button>
+        <p id="result"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+</html>
