@@ -1,24 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+
+  <link rel="stylesheet" href="style1.css" />
 </head>
 <body>
-<div id="toast"></div>
-<div class="container">
-  <div class="card">
-    <h2>Admin Panel</h2>
-    <button onclick="viewUsers()">View Users</button>
-    <ul id="users"></ul>
+  <div id="toast"></div>
+  <div class="navbar">
+    <h3>Admin Dashboard</h3>
+    <button onclick="logout()">Logout</button>
   </div>
-</div>
 
-<script src="script.js"></script>
+  <div class="container">
+
+    <!-- User Management -->
+    <div class="card">
+      <h2>User Management</h2>
+      <table id="userTable">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </table>
+      <button onclick="addUser()">Add New User</button>
+    </div>
+
+    <!-- Subscription & Payout -->
+    <div class="card">
+      <h2>Subscription & Payout</h2>
+      <table id="subscriptionTable">
+        <tr>
+          <th>User</th>
+          <th>Subscription</th>
+          <th>Status</th>
+          <th>Payout</th>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Charity Contributions -->
+    <div class="card">
+      <h2>Charity Contributions</h2>
+      <table id="charityTable">
+        <tr>
+          <th>User</th>
+          <th>Charity</th>
+          <th>Contribution %</th>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Draw System -->
+    <div class="card">
+      <h2>Draw System Control</h2>
+      <button onclick="runAdminDraw()">Run Monthly Draw</button>
+      <p id="adminResult"></p>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
 </body>
-<div id="loader">
-  <div class="spinner"></div>
-</div>
 </html>
